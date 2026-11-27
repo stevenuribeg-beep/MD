@@ -112,8 +112,27 @@
         .welcome-text p { font-size: 11px; color: var(--text-gray); }
         .welcome-card .fa-chevron-right { color: var(--primary-blue); font-size: 14px; }
 
-        .btn-qr { background-color: var(--primary-blue); color: white; width: 100%; padding: 15px; border-radius: 25px; border: none; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; cursor: pointer; }
+        .btn-qr { background-color: var(--primary-blue); color: white; width: 100%; padding: 15px; border-radius: 25px; border: none; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; cursor: pointer; transition: background-color .2s, transform .2s; }
         .btn-qr .btn-text { display: flex; align-items: center; gap: 10px; margin-left: 10px; }
+        .btn-qr:hover { transform: translateY(-1px); }
+        .btn-qr:disabled { background-color: var(--success-text); cursor: default; transform: none; }
+
+        .qr-modal { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 20px; background: rgba(15, 31, 57, .62); }
+        .qr-modal.open { display: grid; }
+        .qr-dialog { width: min(100%, 460px); max-height: min(90vh, 760px); overflow-y: auto; padding: 24px; border-radius: 20px; background: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.25); }
+        .qr-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .qr-dialog-header h2 { color: var(--text-dark); font-size: 20px; margin-bottom: 6px; }
+        .qr-dialog-header p { color: var(--text-gray); font-size: 12px; line-height: 1.5; }
+        .qr-close { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 50%; color: var(--text-gray); background: #F3F6FA; font-size: 15px; cursor: pointer; }
+        .qr-reader { min-height: 260px; margin: 18px 0 12px; overflow: hidden; border-radius: 14px; background: #101827; }
+        .qr-reader video { border-radius: 14px; object-fit: cover; }
+        .qr-status { min-height: 42px; padding: 11px 12px; border-radius: 10px; color: var(--primary-blue); background: #EEF4FF; font-size: 12px; line-height: 1.5; }
+        .qr-status.error { color: #A12B2B; background: #FFF0F0; }
+        .qr-status.success { color: var(--success-text); background: var(--success-bg); }
+        .qr-help { margin-top: 12px; color: var(--text-gray); font-size: 11px; line-height: 1.5; text-align: center; }
+        .qr-image-label { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; margin-top: 12px; padding: 11px; border: 1px solid var(--border-color); border-radius: 10px; color: var(--primary-blue); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .qr-image-label:hover { background: #F7FAFF; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
         .form-header { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text-dark); margin-bottom: 15px; font-size: 14px; }
         .form-header i { color: var(--primary-blue); font-size: 16px; }
@@ -399,16 +418,16 @@
                         </div>
                         <div class="welcome-text">
                             <h3>¡Bienvenido!</h3>
-                            <p>Tu registro de hoy está listo.</p>
+                            <p id="attendance-status">Tu registro de hoy está listo.</p>
                         </div>
                     </div>
                     <i class="fas fa-chevron-right"></i>
                 </div>
 
-                <button class="btn-qr">
+                <button class="btn-qr" id="qr-checkin-button" type="button">
                     <div class="btn-text">
                         <i class="fas fa-qrcode"></i>
-                        <span>Marcar Entrada (QR)</span>
+                        <span id="qr-button-label">Marcar Entrada (QR)</span>
                     </div>
                     <i class="fas fa-chevron-right" style="margin-right: 10px;"></i>
                 </button>
@@ -714,6 +733,29 @@
 
     </div>
 
+    <div class="qr-modal" id="qr-modal" aria-hidden="true">
+        <section class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+            <header class="qr-dialog-header">
+                <div>
+                    <h2 id="qr-title">Marcar entrada</h2>
+                    <p>Permite el acceso a la cámara y apunta al código QR de asistencia.</p>
+                </div>
+                <button class="qr-close" id="qr-close" type="button" aria-label="Cerrar lector QR">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="qr-reader" id="qr-reader"></div>
+            <div class="qr-status" id="qr-status" role="status" aria-live="polite">Iniciando lector QR...</div>
+            <label class="qr-image-label" for="qr-image-input">
+                <i class="fas fa-image" aria-hidden="true"></i>
+                Escanear desde una imagen
+            </label>
+            <input class="visually-hidden" id="qr-image-input" type="file" accept="image/*">
+            <p class="qr-help">La lectura se registra en esta pantalla; la validación con un servidor aún no está conectada.</p>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <!-- Script para mostrar el nombre del archivo seleccionado en el primer teléfono -->
     <script>
         document.getElementById('file-input').addEventListener('change', function(event) {
@@ -779,6 +821,176 @@
                     button.replaceChild(sendIcon, button.querySelector('i'));
                 }, 2200);
             }, 1200);
+        });
+
+        const qrModal = document.getElementById('qr-modal');
+        const qrStatus = document.getElementById('qr-status');
+        const qrButton = document.getElementById('qr-checkin-button');
+        const qrButtonLabel = document.getElementById('qr-button-label');
+        const attendanceStatus = document.getElementById('attendance-status');
+        let qrScanner = null;
+        let qrScannerRunning = false;
+        let entryMarked = false;
+
+        function setQrStatus(message, state) {
+            qrStatus.textContent = message;
+            qrStatus.className = 'qr-status' + (state ? ' ' + state : '');
+        }
+
+        function qrErrorMessage(error) {
+            if (error && typeof error.message === 'string' && error.message) {
+                return error.message;
+            }
+            if (typeof error === 'string' && error) {
+                return error;
+            }
+            return 'El navegador no proporcionó más detalles.';
+        }
+
+        async function stopQrScanner() {
+            if (!qrScanner || !qrScannerRunning) {
+                return;
+            }
+
+            await qrScanner.stop();
+            qrScannerRunning = false;
+            qrScanner.clear();
+        }
+
+        async function registerQrEntry(decodedText) {
+            if (entryMarked || !decodedText.trim()) {
+                return;
+            }
+
+            entryMarked = true;
+            const time = new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+            attendanceStatus.textContent = 'Entrada registrada · ' + time;
+            qrButtonLabel.textContent = 'Entrada marcada';
+            qrButton.disabled = true;
+            qrButton.classList.add('is-marked');
+            setQrStatus('¡Entrada registrada correctamente a las ' + time + '!', 'success');
+
+            try {
+                await stopQrScanner();
+            } catch (error) {
+                setQrStatus('La entrada quedó registrada, pero no se pudo detener la cámara: ' + error.message, 'error');
+            }
+        }
+
+        async function startQrScanner() {
+            if (typeof Html5Qrcode === 'undefined') {
+                setQrStatus('No se pudo cargar el lector QR. Revisa tu conexión a internet e inténtalo de nuevo.', 'error');
+                return;
+            }
+
+            if (entryMarked) {
+                setQrStatus('La entrada de esta sesión ya fue registrada.', 'success');
+                return;
+            }
+
+            setQrStatus('Solicitando acceso a la cámara...', '');
+            document.getElementById('qr-reader').replaceChildren();
+            qrScanner = new Html5Qrcode('qr-reader');
+
+            try {
+                const scanConfig = { fps: 10, qrbox: { width: 240, height: 240 }, aspectRatio: 1 };
+                try {
+                    await qrScanner.start({ facingMode: 'environment' }, scanConfig, registerQrEntry, function() {});
+                } catch (environmentError) {
+                    const cameras = await Html5Qrcode.getCameras();
+                    if (!cameras.length) {
+                        throw environmentError;
+                    }
+                    await qrScanner.start(cameras[0].id, scanConfig, registerQrEntry, function() {});
+                }
+                qrScannerRunning = true;
+                if (!qrModal.classList.contains('open')) {
+                    await stopQrScanner();
+                    return;
+                }
+                setQrStatus('Apunta la cámara al código QR de asistencia.', '');
+            } catch (error) {
+                qrScanner = null;
+                setQrStatus('No se pudo iniciar la cámara. Revisa los permisos, abre la página desde localhost/HTTPS o escanea una imagen. ' + qrErrorMessage(error), 'error');
+            }
+        }
+
+        qrButton.addEventListener('click', function() {
+            qrModal.classList.add('open');
+            qrModal.setAttribute('aria-hidden', 'false');
+            document.getElementById('qr-close').focus();
+            startQrScanner();
+        });
+
+        document.getElementById('qr-image-input').addEventListener('change', async function(event) {
+            const image = event.target.files[0];
+            if (!image) {
+                return;
+            }
+
+            if (typeof Html5Qrcode === 'undefined') {
+                setQrStatus('No se pudo cargar el lector QR. Revisa tu conexión a internet e inténtalo de nuevo.', 'error');
+                event.target.value = '';
+                return;
+            }
+
+            try {
+                await stopQrScanner();
+            } catch (error) {
+                setQrStatus('No se pudo detener la cámara para leer la imagen: ' + qrErrorMessage(error), 'error');
+                event.target.value = '';
+                return;
+            }
+
+            setQrStatus('Buscando un código QR en la imagen...', '');
+            document.getElementById('qr-reader').replaceChildren();
+            qrScanner = new Html5Qrcode('qr-reader');
+
+            try {
+                const decodedText = await qrScanner.scanFile(image, false);
+                await registerQrEntry(decodedText);
+            } catch (error) {
+                setQrStatus('No se encontró un código QR legible en esa imagen. ' + qrErrorMessage(error), 'error');
+            } finally {
+                event.target.value = '';
+            }
+        });
+
+        document.getElementById('qr-close').addEventListener('click', async function() {
+            try {
+                await stopQrScanner();
+                qrModal.classList.remove('open');
+                qrModal.setAttribute('aria-hidden', 'true');
+                qrButton.focus();
+            } catch (error) {
+                setQrStatus('No se pudo detener la cámara: ' + error.message, 'error');
+            }
+        });
+
+        qrModal.addEventListener('click', async function(event) {
+            if (event.target === qrModal) {
+                try {
+                    await stopQrScanner();
+                    qrModal.classList.remove('open');
+                    qrModal.setAttribute('aria-hidden', 'true');
+                    qrButton.focus();
+                } catch (error) {
+                    setQrStatus('No se pudo detener la cámara: ' + error.message, 'error');
+                }
+            }
+        });
+
+        document.addEventListener('keydown', async function(event) {
+            if (event.key === 'Escape' && qrModal.classList.contains('open')) {
+                try {
+                    await stopQrScanner();
+                    qrModal.classList.remove('open');
+                    qrModal.setAttribute('aria-hidden', 'true');
+                    qrButton.focus();
+                } catch (error) {
+                    setQrStatus('No se pudo detener la cámara: ' + error.message, 'error');
+                }
+            }
         });
 
         document.querySelectorAll('.nav-item[data-screen]').forEach(function(item) {
