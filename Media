@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f8ff">
+    <title>ATLAS · Iniciar sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --blue: #0758d8;
+            --blue-dark: #073c99;
+            --cyan: #00c6df;
+            --ink: #172b4d;
+            --muted: #73819a;
+            --line: #dce6f3;
+            --surface: #fff;
+            --canvas: #f3f7fd;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: 'Inter', sans-serif;
+        }
+
+        button, input { font: inherit; }
+
+        .login-layout {
+            display: grid;
+            grid-template-columns: minmax(360px, .92fr) 1.08fr;
+            min-height: 100vh;
+            min-height: 100svh;
+        }
+
+        .brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100%;
+            overflow: hidden;
+            padding: clamp(36px, 5vw, 76px);
+            color: #fff;
+            background:
+                radial-gradient(ellipse at 10% 95%, rgba(0, 198, 223, .42), transparent 38%),
+                linear-gradient(145deg, #0d66e8 0%, #0649b9 52%, #073783 100%);
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            position: absolute;
+            z-index: 0;
+            content: "";
+            pointer-events: none;
+        }
+
+        .brand-panel::before {
+            top: -190px;
+            right: -210px;
+            width: 510px;
+            height: 510px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 38px rgba(255,255,255,.035), 0 0 0 82px rgba(255,255,255,.025);
+        }
+
+        .brand-panel::after {
+            right: -10%;
+            bottom: -240px;
+            width: 620px;
+            height: 430px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            transform: rotate(-24deg);
+        }
+
+        .brand-top,
+        .brand-message,
+        .brand-footer { position: relative; z-index: 1; }
+
+        .brand-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .brand-top img {
+            width: 38px;
+            height: 48px;
+            object-fit: contain;
+            padding: 3px;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .brand-message { max-width: 560px; margin: auto 0; padding: 60px 0; }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: clamp(150px, 18vw, 238px);
+            aspect-ratio: 1;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,.32);
+            border-radius: 32px;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 24px 70px rgba(0, 25, 82, .22);
+            transform: rotate(-4deg);
+        }
+
+        .brand-mark img {
+            width: 70%;
+            height: 80%;
+            object-fit: contain;
+            transform: rotate(4deg);
+        }
+
+        .brand-message h1 {
+            max-width: 500px;
+            margin: 0;
+            font-size: clamp(30px, 3.5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.12;
+        }
+
+        .brand-message p {
+            max-width: 390px;
+            margin: 18px 0 0;
+            color: rgba(255,255,255,.78);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .brand-footer {
+            color: rgba(255,255,255,.62);
+            font-size: 11px;
+        }
+
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            padding: clamp(32px, 6vw, 92px);
+            background:
+                radial-gradient(ellipse at 90% 8%, rgba(0, 180, 216, .08), transparent 35%),
+                var(--canvas);
+        }
+
+        .login-card {
+            width: min(100%, 470px);
+            margin: 0 auto;
+            padding: clamp(28px, 4vw, 48px);
+            border: 1px solid rgba(220,230,243,.9);
+            border-radius: 24px;
+            background: var(--surface);
+            box-shadow: 0 22px 65px rgba(24, 55, 102, .09);
+        }
+
+        .mobile-brand { display: none; }
+
+        .login-heading { margin-bottom: 30px; }
+
+        .login-heading .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .login-heading h2 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(27px, 3vw, 34px);
+            letter-spacing: -1px;
+        }
+
+        .login-heading p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-field { margin-bottom: 17px; }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334766;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .input-wrap { position: relative; }
+
+        .input-wrap > .field-icon {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            color: #7e94b4;
+            font-size: 15px;
+            transform: translateY(-50%);
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 52px;
+            padding: 0 46px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            outline: none;
+            color: var(--ink);
+            background: #fbfdff;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s, background .2s;
+        }
+
+        .input-wrap input::placeholder { color: #9aa8bb; }
+        .input-wrap input:focus {
+            border-color: #4285ef;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(7,88,216,.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            color: #7e94b4;
+            background: transparent;
+            cursor: pointer;
+            transform: translateY(-50%);
+        }
+
+        .password-toggle:hover { color: var(--blue); background: #edf4ff; }
+
+        .login-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            width: 100%;
+            height: 52px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(100deg, #0861e8, #00bdd9);
+            box-shadow: 0 10px 20px rgba(7,88,216,.2);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(7,88,216,.26);
+        }
+
+        .login-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 13px;
+            margin-top: 23px;
+            text-align: center;
+        }
+
+        .login-links a {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-links a:hover { text-decoration: underline; }
+        .login-links .forgot-link { color: #71819a; font-size: 11px; font-weight: 500; }
+
+        .legal-links {
+            margin: 26px 0 0;
+            color: #9aa8bb;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .legal-links a { color: #75849b; text-decoration: none; }
+        .legal-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .login-layout { grid-template-columns: minmax(300px, .78fr) 1.22fr; }
+            .brand-panel { padding: 38px; }
+            .form-panel { padding: 30px; }
+            .brand-message p { font-size: 13px; }
+        }
+
+        @media (max-width: 680px) {
+            .login-layout { grid-template-columns: 1fr; }
+            .brand-panel {
+                min-height: auto;
+                padding: 24px 24px 20px;
+                background:
+                    radial-gradient(ellipse at 5% 110%, rgba(0,198,223,.36), transparent 42%),
+                    linear-gradient(120deg, #0d66e8, #073d99);
+            }
+            .brand-top img { width: 30px; height: 38px; }
+            .brand-message { display: none; }
+            .brand-footer { display: none; }
+            .form-panel { justify-content: flex-start; padding: 22px 18px 30px; }
+            .login-card { padding: 28px 23px; border-radius: 20px; }
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 24px;
+            }
+            .mobile-brand img {
+                width: 44px;
+                height: 54px;
+                object-fit: contain;
+            }
+            .mobile-brand strong { display: block; color: var(--blue); font-size: 21px; letter-spacing: 1px; }
+            .mobile-brand span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+            .login-heading { margin-bottom: 23px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-layout">
+        <aside class="brand-panel">
+            <div class="brand-top">
+                <img src="atlas-logo.png" alt="">
+                <span>ATLAS</span>
+            </div>
+
+            <div class="brand-message">
+                <div class="brand-mark">
+                    <img src="atlas-logo.png" alt="Símbolo de ATLAS">
+                </div>
+                <h1>Sosteniendo cada jornada.</h1>
+                <p>Una forma sencilla y segura de registrar tu asistencia y mantenerte al día.</p>
+            </div>
+
+            <div class="brand-footer">ATLAS · Registro de asistencia</div>
+        </aside>
+
+        <section class="form-panel" aria-labelledby="login-title">
+            <div class="login-card">
+                <div class="mobile-brand">
+                    <img src="atlas-logo.png" alt="">
+                    <div>
+                        <strong>ATLAS</strong>
+                        <span>Sosteniendo cada jornada</span>
+                    </div>
+                </div>
+
+                <header class="login-heading">
+                    <span class="eyebrow"><i class="fas fa-shield-alt"></i> Acceso seguro</span>
+                    <h2 id="login-title">Iniciar sesión</h2>
+                    <p>Para registrar tu asistencia, ingresa tu cédula y contraseña.</p>
+                </header>
+
+                <form id="login-form">
+                    <div class="form-field">
+                        <label for="student-id">Cédula o Código Personal</label>
+                        <div class="input-wrap">
+                            <i class="field-icon fas fa-user" aria-hidden="true"></i>
+                            <input id="student-id" name="student-id" type="text" placeholder="Ingresa tu cédula o código" autocomplete="username" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Contraseña o PIN</label>
+                        <div class="input-wrap">
+                            <i class="field-icon fas fa-lock" aria-hidden="true"></i>
+                            <input id="password" name="password" type="password" placeholder="Ingresa tu contraseña o PIN" autocomplete="current-password" required>
+                            <button class="password-toggle" id="toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="login-button" type="submit">
+                        <span>Ingresar</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <nav class="login-links" aria-label="Ayuda de acceso">
+                    <a href="#registro">¿Registrar nueva cuenta?</a>
+                    <a class="forgot-link" href="#recuperar">¿Olvidaste tu contraseña?</a>
+                </nav>
+
+                <p class="legal-links">
+                    <a href="#terminos">Términos</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="#privacidad">Privacidad</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('toggle-password');
+
+        passwordToggle.addEventListener('click', function() {
+            const shouldShow = passwordInput.type === 'password';
+            passwordInput.type = shouldShow ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-pressed', String(shouldShow));
+            passwordToggle.setAttribute('aria-label', shouldShow ? 'Ocultar contraseña' : 'Mostrar contraseña');
+            passwordToggle.querySelector('i').className = shouldShow ? 'fas fa-eye-slash' : 'fas fa-eye';
+        });
+
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            window.location.href = 'media2.html';
+        });
+    </script>
