@@ -98,7 +98,36 @@
         .logo-icon { width: 50px; height: 50px; object-fit: contain; display: block; }
         .logo-text h1 { color: var(--primary-blue); font-size: 24px; font-weight: 700; letter-spacing: 1px; line-height: 1; }
         .logo-text p { color: var(--primary-blue); font-size: 9px; font-weight: 500; margin-top: 2px; }
-        .user-profile { width: 40px; height: 40px; background-color: #E0E7FF; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--primary-blue); font-size: 18px; }
+        .user-profile { width: 40px; height: 40px; background-color: #E0E7FF; border: 0; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--primary-blue); font-size: 18px; cursor: pointer; transition: background-color .2s, box-shadow .2s; }
+        .user-profile:hover, .user-profile[aria-expanded="true"] { background-color: #CFE0FF; box-shadow: 0 0 0 4px rgba(0,86,255,.1); }
+        .user-profile:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; }
+        .account-menu { position: fixed; z-index: 25; display: none; width: min(310px, calc(100vw - 24px)); padding: 12px; border: 1px solid var(--border-color); border-radius: 16px; background: #fff; box-shadow: 0 16px 42px rgba(26,43,76,.18); }
+        .account-menu.open { display: block; animation: account-menu-in .16s ease-out; }
+        @keyframes account-menu-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .account-menu-header { display: flex; align-items: center; gap: 11px; padding: 8px 8px 13px; border-bottom: 1px solid #EEF1F5; }
+        .account-menu-avatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 50%; color: var(--primary-blue); background: #E0E7FF; font-size: 14px; font-weight: 700; }
+        .account-menu-identity { min-width: 0; }
+        .account-menu-identity strong, .account-menu-identity span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .account-menu-identity strong { color: var(--text-dark); font-size: 13px; }
+        .account-menu-identity span { margin-top: 4px; color: var(--text-gray); font-size: 10px; }
+        .account-menu-action { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 9px; border: 0; border-radius: 9px; color: var(--text-dark); background: transparent; font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
+        .account-menu-action:hover { background: #F4F7FB; }
+        .account-menu-action i:first-child { width: 17px; color: var(--primary-blue); text-align: center; }
+        .account-menu-action .menu-chevron { margin-left: auto; color: var(--text-gray); font-size: 10px; transition: transform .2s; }
+        .account-menu-action[aria-expanded="true"] .menu-chevron { transform: rotate(180deg); }
+        .saved-profiles { padding: 4px 0 6px 26px; }
+        .saved-profiles[hidden] { display: none; }
+        .saved-profiles-label { padding: 5px 8px; color: var(--text-gray); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+        .saved-profile-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 8px; border: 0; border-radius: 8px; color: var(--text-dark); background: transparent; text-align: left; cursor: pointer; }
+        .saved-profile-item:hover, .saved-profile-item.active { background: #F1F6FF; }
+        .saved-profile-item > i { color: var(--primary-blue); font-size: 12px; }
+        .saved-profile-item span { min-width: 0; flex: 1; }
+        .saved-profile-item strong, .saved-profile-item small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .saved-profile-item strong { font-size: 11px; }
+        .saved-profile-item small { margin-top: 3px; color: var(--text-gray); font-size: 9px; }
+        .saved-profile-item .fa-check { color: var(--success-text); }
+        .saved-profiles-empty { padding: 8px; color: var(--text-gray); font-size: 11px; line-height: 1.5; }
+        .account-menu-divider { height: 1px; margin: 5px 0; background: #EEF1F5; }
 
         .user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-weight: 600; color: var(--text-dark); font-size: 15px; }
         .user-info i { color: var(--primary-blue); font-size: 18px; }
@@ -354,6 +383,90 @@
         .profile-action span { flex: 1; }
         .profile-action > .fa-chevron-right { color: var(--text-gray); font-size: 11px; }
 
+        .settings-card { padding: 2px 16px; }
+        .settings-row { display: flex; align-items: center; gap: 12px; min-height: 76px; border-bottom: 1px solid #F3F4F6; }
+        .settings-row:last-of-type { border-bottom: 0; }
+        .settings-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 10px; color: var(--primary-blue); background: #EAF2FF; }
+        .settings-copy { min-width: 0; flex: 1; }
+        .settings-copy strong { display: block; color: var(--text-dark); font-size: 12px; }
+        .settings-copy small { display: block; margin-top: 4px; color: var(--text-gray); font-size: 10px; line-height: 1.45; }
+        .settings-state { color: var(--text-gray); font-size: 10px; white-space: nowrap; }
+        .setting-toggle { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; cursor: pointer; }
+        .setting-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .setting-switch-ui { position: relative; display: block; width: 42px; height: 24px; border-radius: 20px; background: #CBD5E1; transition: background .2s; }
+        .setting-switch-ui::after { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); content: ""; transition: transform .2s; }
+        .setting-toggle input:checked + .setting-switch-ui { background: var(--primary-blue); }
+        .setting-toggle input:checked + .setting-switch-ui::after { transform: translateX(18px); }
+        .setting-toggle input:focus-visible + .setting-switch-ui { outline: 2px solid var(--primary-blue); outline-offset: 3px; }
+        .settings-feedback { display: none; margin: 10px 0 3px; padding: 10px 12px; border-radius: 9px; color: var(--primary-blue); background: #EEF4FF; font-size: 11px; line-height: 1.5; }
+        .settings-feedback.visible { display: block; }
+        .settings-feedback.error { color: #A12B2B; background: #FFF0F0; }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --primary-blue: #79AFFF;
+            --cyan-btn: #0891B2;
+            --bg-color: #111827;
+            --text-dark: #E5E7EB;
+            --text-gray: #A6B1C2;
+            --border-color: #374151;
+            --success-bg: #173B2D;
+            --success-text: #6EE7B7;
+            --warning-bg: #3D3218;
+            --warning-text: #FCD34D;
+        }
+        html[data-theme="dark"] body { color: var(--text-dark); background: linear-gradient(135deg, #0B1220, #111827); }
+        html[data-theme="dark"] .phone-container { background: var(--bg-color); }
+        html[data-theme="dark"] .status-bar { color: #E5E7EB; }
+        html[data-theme="dark"] .card,
+        html[data-theme="dark"] .summary-card,
+        html[data-theme="dark"] .history-insight-card,
+        html[data-theme="dark"] .profile-detail,
+        html[data-theme="dark"] .account-menu,
+        html[data-theme="dark"] .qr-dialog { color: var(--text-dark); background: #1B2638; border-color: var(--border-color); }
+        html[data-theme="dark"] .welcome-card { background: #1B2A41; }
+        html[data-theme="dark"] .welcome-icon,
+        html[data-theme="dark"] .profile-avatar,
+        html[data-theme="dark"] .user-profile,
+        html[data-theme="dark"] .account-menu-avatar { background: #263D5F; }
+        html[data-theme="dark"] .profile-card { background: linear-gradient(120deg, #1B2A41, #1B2638); }
+        html[data-theme="dark"] .profile-detail > i,
+        html[data-theme="dark"] .profile-action > i:first-child,
+        html[data-theme="dark"] .settings-icon { background: #263D5F; }
+        html[data-theme="dark"] .profile-actions,
+        html[data-theme="dark"] .settings-card { background: #1B2638; }
+        html[data-theme="dark"] .bottom-nav { background: #1B2638; border-color: var(--border-color); }
+        html[data-theme="dark"] .form-control,
+        html[data-theme="dark"] .month-filter { color: var(--text-dark) !important; background-color: #111827; border-color: var(--border-color); }
+        html[data-theme="dark"] .form-control option { color: var(--text-dark); background: #111827; }
+        html[data-theme="dark"] .file-upload,
+        html[data-theme="dark"] .file-attached { background: #172235; border-color: #52647B; }
+        html[data-theme="dark"] .file-attached-icon { color: var(--text-gray); background: #111827; border-color: var(--border-color); }
+        html[data-theme="dark"] .file-upload:hover { background: #202F44; }
+        html[data-theme="dark"] .summary-card-top i { background: #263D5F; }
+        html[data-theme="dark"] .summary-card.success .summary-card-top i { background: #173B2D; }
+        html[data-theme="dark"] .summary-card.warning .summary-card-top i { background: #3D3218; }
+        html[data-theme="dark"] .week-bar-track,
+        html[data-theme="dark"] .rate-track { background: #334155; }
+        html[data-theme="dark"] .history-item,
+        html[data-theme="dark"] .history-row,
+        html[data-theme="dark"] .profile-action,
+        html[data-theme="dark"] .settings-row { border-color: #303C4F; }
+        html[data-theme="dark"] .history-table-header,
+        html[data-theme="dark"] .account-menu-header,
+        html[data-theme="dark"] .account-menu-divider { border-color: #303C4F; }
+        html[data-theme="dark"] .account-menu-divider { background: #303C4F; }
+        html[data-theme="dark"] .account-menu-action { color: var(--text-dark); }
+        html[data-theme="dark"] .account-menu-action:hover,
+        html[data-theme="dark"] .saved-profile-item:hover,
+        html[data-theme="dark"] .saved-profile-item.active { background: #26364D; }
+        html[data-theme="dark"] .saved-profile-item { color: var(--text-dark); }
+        html[data-theme="dark"] .badge-review { color: #C7D2FE; background: #3730A3; }
+        html[data-theme="dark"] .btn-ver-justificante { color: var(--primary-blue); background: #1B2638; }
+        html[data-theme="dark"] .setting-switch-ui { background: #526176; }
+        html[data-theme="dark"] .settings-feedback { color: #B8D3FF; background: #1D3557; }
+        html[data-theme="dark"] .settings-feedback.error { color: #FCA5A5; background: #452626; }
+
         @media (max-width: 600px) {
             .history-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
             .summary-card { padding: 12px; }
@@ -401,14 +514,14 @@
                             <p>Sosteniendo cada jornada,<br>registrando cada presencia</p>
                         </div>
                     </div>
-                    <div class="user-profile">
+                    <button class="user-profile profile-trigger" type="button" aria-label="Abrir menú de perfil" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-user"></i>
-                    </div>
+                    </button>
                 </header>
 
                 <div class="user-info">
                     <i class="fas fa-graduation-cap"></i>
-                    <span>Mi Asistencia · Juan Pérez</span>
+                    <span>Mi Asistencia · <span id="active-attendance-name">Juan Pérez</span></span>
                 </div>
 
                 <div class="card welcome-card">
@@ -537,9 +650,9 @@
                             <p>Sosteniendo cada jornada,<br>registrando cada presencia</p>
                         </div>
                     </div>
-                    <div class="user-profile">
+                    <button class="user-profile profile-trigger" type="button" aria-label="Abrir menú de perfil" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-user"></i>
-                    </div>
+                    </button>
                 </header>
 
                 <div class="history-toolbar">
@@ -661,17 +774,17 @@
                             <p>Sosteniendo cada jornada,<br>registrando cada presencia</p>
                         </div>
                     </div>
-                    <div class="user-profile">
+                    <button class="user-profile profile-trigger" type="button" aria-label="Abrir menú de perfil" aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-user"></i>
-                    </div>
+                    </button>
                 </header>
 
                 <h2 class="profile-heading">Mi perfil</h2>
                 <section class="card profile-card" aria-label="Resumen del perfil">
                     <div class="profile-avatar"><i class="fas fa-user"></i></div>
                     <div>
-                        <h3>Juan Pérez</h3>
-                        <p>Estudiante<br>Miembro desde enero de 2024</p>
+                        <h3 id="profile-display-name">Juan Pérez</h3>
+                        <p>Estudiante<br><span id="profile-member-since">Miembro desde enero de 2024</span></p>
                     </div>
                 </section>
 
@@ -679,39 +792,61 @@
                 <section class="profile-details" aria-label="Información personal">
                     <div class="profile-detail">
                         <i class="fas fa-envelope"></i>
-                        <div><span>Correo electrónico</span><strong>juan.perez@atlas.edu</strong></div>
+                        <div><span>Correo electrónico</span><strong id="profile-email">juan.perez@atlas.edu</strong></div>
                     </div>
                     <div class="profile-detail">
                         <i class="fas fa-phone"></i>
-                        <div><span>Teléfono</span><strong>+52 55 1234 5678</strong></div>
+                        <div><span>Teléfono</span><strong id="profile-phone">+52 55 1234 5678</strong></div>
                     </div>
                     <div class="profile-detail">
                         <i class="fas fa-id-card"></i>
-                        <div><span>Matrícula</span><strong>AT-2024-0158</strong></div>
+                        <div><span>Matrícula</span><strong id="profile-id">AT-2024-0158</strong></div>
                     </div>
                     <div class="profile-detail">
                         <i class="fas fa-graduation-cap"></i>
-                        <div><span>Programa académico</span><strong>Ingeniería en Sistemas</strong></div>
+                        <div><span>Programa académico</span><strong id="profile-program">Ingeniería en Sistemas</strong></div>
                     </div>
                 </section>
 
-                <h3 class="profile-section-title">Cuenta y preferencias</h3>
-                <section class="card profile-actions" aria-label="Cuenta y preferencias">
-                    <div class="profile-action">
-                        <i class="fas fa-user-edit"></i>
-                        <span>Editar información personal</span>
-                        <i class="fas fa-chevron-right"></i>
+                <h3 class="profile-section-title" id="settings-section">Ajustes</h3>
+                <section class="card settings-card" aria-label="Ajustes de la aplicación">
+                    <div class="settings-row">
+                        <div class="settings-icon"><i class="fas fa-moon" aria-hidden="true"></i></div>
+                        <div class="settings-copy">
+                            <strong>Tema oscuro</strong>
+                            <small>Cambia la apariencia de la aplicación.</small>
+                        </div>
+                        <span class="settings-state" id="theme-state">Claro</span>
+                        <label class="setting-toggle">
+                            <input id="theme-toggle" type="checkbox" aria-label="Activar tema oscuro">
+                            <span class="setting-switch-ui" aria-hidden="true"></span>
+                        </label>
                     </div>
-                    <div class="profile-action">
-                        <i class="fas fa-bell"></i>
-                        <span>Notificaciones</span>
-                        <i class="fas fa-chevron-right"></i>
+                    <div class="settings-row">
+                        <div class="settings-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                        <div class="settings-copy">
+                            <strong>Permitir ubicación</strong>
+                            <small>Solicita permiso del dispositivo; no guardamos tus coordenadas.</small>
+                        </div>
+                        <span class="settings-state" id="location-state">Desactivada</span>
+                        <label class="setting-toggle">
+                            <input id="location-toggle" type="checkbox" aria-label="Permitir uso de ubicación">
+                            <span class="setting-switch-ui" aria-hidden="true"></span>
+                        </label>
                     </div>
-                    <div class="profile-action">
-                        <i class="fas fa-lock"></i>
-                        <span>Privacidad y seguridad</span>
-                        <i class="fas fa-chevron-right"></i>
+                    <div class="settings-row" id="notifications-settings-row">
+                        <div class="settings-icon"><i class="fas fa-bell" aria-hidden="true"></i></div>
+                        <div class="settings-copy">
+                            <strong>Notificaciones</strong>
+                            <small>Recibe un aviso cuando registres asistencia.</small>
+                        </div>
+                        <span class="settings-state" id="notifications-state">Desactivadas</span>
+                        <label class="setting-toggle">
+                            <input id="notifications-toggle" type="checkbox" aria-label="Permitir notificaciones">
+                            <span class="setting-switch-ui" aria-hidden="true"></span>
+                        </label>
                     </div>
+                    <div class="settings-feedback" id="settings-feedback" role="status" aria-live="polite"></div>
                 </section>
             </div>
 
@@ -732,6 +867,34 @@
         </div>
 
     </div>
+
+    <section class="account-menu" id="account-menu" aria-label="Menú de cuenta">
+        <div class="account-menu-header">
+            <div class="account-menu-avatar" id="account-menu-avatar">JP</div>
+            <div class="account-menu-identity">
+                <strong id="account-menu-name">Juan Pérez</strong>
+                <span id="account-menu-id">AT-2024-0158</span>
+            </div>
+        </div>
+        <button class="account-menu-action" id="switch-profile-button" type="button" aria-expanded="false">
+            <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+            <span>Cambiar sesión</span>
+            <i class="fas fa-chevron-down menu-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="saved-profiles" id="saved-profiles" hidden>
+            <div class="saved-profiles-label">Perfiles anteriores guardados</div>
+            <div id="saved-profile-items"></div>
+        </div>
+        <button class="account-menu-action" id="account-settings-button" type="button">
+            <i class="fas fa-cog" aria-hidden="true"></i>
+            <span>Ajustes</span>
+        </button>
+        <div class="account-menu-divider"></div>
+        <a class="account-menu-action" id="logout-button" href="media.html">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+            <span>Cerrar sesión</span>
+        </a>
+    </section>
 
     <div class="qr-modal" id="qr-modal" aria-hidden="true">
         <section class="qr-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
@@ -832,6 +995,322 @@
         let qrScannerRunning = false;
         let entryMarked = false;
 
+        const profilesStorageKey = 'atlas-saved-profiles-v1';
+        const activeProfileStorageKey = 'atlas-active-profile-v1';
+        const defaultProfile = {
+            id: 'AT-2024-0158',
+            name: 'Juan Pérez',
+            email: 'juan.perez@atlas.edu',
+            phone: '+52 55 1234 5678',
+            program: 'Ingeniería en Sistemas',
+            memberSince: 'Miembro desde enero de 2024'
+        };
+        const accountMenu = document.getElementById('account-menu');
+        const switchProfileButton = document.getElementById('switch-profile-button');
+        const savedProfilesContainer = document.getElementById('saved-profiles');
+        const savedProfileItems = document.getElementById('saved-profile-items');
+        let savedProfiles = loadSavedProfiles();
+
+        function loadSavedProfiles() {
+            const storedProfiles = localStorage.getItem(profilesStorageKey);
+            if (!storedProfiles) {
+                return [];
+            }
+
+            try {
+                const profiles = JSON.parse(storedProfiles);
+                if (!Array.isArray(profiles)) {
+                    throw new TypeError('El formato de perfiles guardados no es válido.');
+                }
+                return profiles.filter(function(profile) {
+                    return profile && typeof profile.id === 'string' && typeof profile.name === 'string';
+                });
+            } catch (error) {
+                console.error('No se pudieron leer los perfiles guardados.', error);
+                return [];
+            }
+        }
+
+        function saveProfiles() {
+            localStorage.setItem(profilesStorageKey, JSON.stringify(savedProfiles));
+        }
+
+        if (!savedProfiles.some(function(profile) {
+            return profile.id.toLowerCase() === defaultProfile.id.toLowerCase();
+        })) {
+            savedProfiles.unshift(defaultProfile);
+            saveProfiles();
+        }
+
+        let activeProfile = savedProfiles.find(function(profile) {
+            return profile.id.toLowerCase() === (localStorage.getItem(activeProfileStorageKey) || '').toLowerCase();
+        }) || defaultProfile;
+
+        function renderActiveProfile() {
+            const initials = activeProfile.name.trim().split(/\s+/).slice(0, 2).map(function(part) {
+                return part.charAt(0);
+            }).join('').toUpperCase();
+
+            document.getElementById('account-menu-avatar').textContent = initials;
+            document.getElementById('account-menu-name').textContent = activeProfile.name;
+            document.getElementById('account-menu-id').textContent = 'ID: ' + activeProfile.id;
+            document.getElementById('active-attendance-name').textContent = activeProfile.name;
+            document.getElementById('profile-display-name').textContent = activeProfile.name;
+            document.getElementById('profile-member-since').textContent = activeProfile.memberSince || 'Perfil guardado en este navegador';
+            document.getElementById('profile-email').textContent = activeProfile.email || 'No registrado';
+            document.getElementById('profile-phone').textContent = activeProfile.phone || 'No registrado';
+            document.getElementById('profile-id').textContent = activeProfile.id;
+            document.getElementById('profile-program').textContent = activeProfile.program || 'No especificado';
+        }
+
+        function renderSavedProfiles() {
+            savedProfileItems.replaceChildren();
+            const previousProfiles = savedProfiles.filter(function(profile) {
+                return profile.id.toLowerCase() !== activeProfile.id.toLowerCase();
+            });
+
+            if (!previousProfiles.length) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'saved-profiles-empty';
+                emptyMessage.textContent = 'No hay otros perfiles guardados. Las cuentas usadas desde el inicio de sesión aparecerán aquí.';
+                savedProfileItems.appendChild(emptyMessage);
+                return;
+            }
+
+            previousProfiles.slice().reverse().forEach(function(profile) {
+                const button = document.createElement('button');
+                button.className = 'saved-profile-item';
+                button.type = 'button';
+
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-user-circle';
+                icon.setAttribute('aria-hidden', 'true');
+
+                const identity = document.createElement('span');
+                const name = document.createElement('strong');
+                name.textContent = profile.name;
+                const identifier = document.createElement('small');
+                identifier.textContent = profile.id;
+                identity.append(name, identifier);
+                button.append(icon, identity);
+
+                button.addEventListener('click', function() {
+                    activeProfile = profile;
+                    localStorage.setItem(activeProfileStorageKey, profile.id);
+                    entryMarked = false;
+                    attendanceStatus.textContent = 'Tu registro de hoy está listo.';
+                    qrButtonLabel.textContent = 'Marcar Entrada (QR)';
+                    qrButton.disabled = false;
+                    qrButton.classList.remove('is-marked');
+                    renderActiveProfile();
+                    closeAccountMenu();
+                });
+
+                savedProfileItems.appendChild(button);
+            });
+        }
+
+        function closeAccountMenu() {
+            accountMenu.classList.remove('open');
+            savedProfilesContainer.hidden = true;
+            switchProfileButton.setAttribute('aria-expanded', 'false');
+            document.querySelectorAll('.profile-trigger').forEach(function(trigger) {
+                trigger.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        function openAccountMenu(trigger) {
+            accountMenu.classList.add('open');
+            const triggerBounds = trigger.getBoundingClientRect();
+            const menuBounds = accountMenu.getBoundingClientRect();
+            const left = Math.max(12, Math.min(triggerBounds.right - menuBounds.width, window.innerWidth - menuBounds.width - 12));
+            const top = Math.max(12, Math.min(triggerBounds.bottom + 8, window.innerHeight - menuBounds.height - 12));
+            accountMenu.style.left = left + 'px';
+            accountMenu.style.top = top + 'px';
+            trigger.setAttribute('aria-expanded', 'true');
+            renderSavedProfiles();
+        }
+
+        renderActiveProfile();
+        localStorage.setItem(activeProfileStorageKey, activeProfile.id);
+
+        document.querySelectorAll('.profile-trigger').forEach(function(trigger) {
+            trigger.addEventListener('click', function(event) {
+                event.stopPropagation();
+                if (accountMenu.classList.contains('open') && trigger.getAttribute('aria-expanded') === 'true') {
+                    closeAccountMenu();
+                    return;
+                }
+                closeAccountMenu();
+                openAccountMenu(trigger);
+            });
+        });
+
+        switchProfileButton.addEventListener('click', function() {
+            savedProfilesContainer.hidden = !savedProfilesContainer.hidden;
+            switchProfileButton.setAttribute('aria-expanded', String(!savedProfilesContainer.hidden));
+            renderSavedProfiles();
+        });
+
+        document.getElementById('account-settings-button').addEventListener('click', function() {
+            closeAccountMenu();
+            document.querySelector('.nav-item[data-screen="profile-screen"]').click();
+            document.getElementById('settings-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('logout-button').addEventListener('click', function() {
+            localStorage.removeItem(activeProfileStorageKey);
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!accountMenu.contains(event.target) && !event.target.closest('.profile-trigger')) {
+                closeAccountMenu();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && accountMenu.classList.contains('open')) {
+                closeAccountMenu();
+            }
+        });
+
+        window.addEventListener('resize', closeAccountMenu);
+        window.addEventListener('scroll', closeAccountMenu, true);
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeState = document.getElementById('theme-state');
+        const locationToggle = document.getElementById('location-toggle');
+        const locationState = document.getElementById('location-state');
+        const notificationsToggle = document.getElementById('notifications-toggle');
+        const notificationsState = document.getElementById('notifications-state');
+        const settingsFeedback = document.getElementById('settings-feedback');
+        let locationRequestId = 0;
+        let notificationRequestId = 0;
+
+        function setSettingsFeedback(message, isError) {
+            settingsFeedback.textContent = message;
+            settingsFeedback.className = 'settings-feedback visible' + (isError ? ' error' : '');
+        }
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.dataset.theme = 'dark';
+            } else {
+                delete document.documentElement.dataset.theme;
+            }
+            themeToggle.checked = isDark;
+            themeState.textContent = isDark ? 'Oscuro' : 'Claro';
+            localStorage.setItem('atlas-theme-preference', isDark ? 'dark' : 'light');
+        }
+
+        applyTheme(localStorage.getItem('atlas-theme-preference') === 'dark');
+
+        themeToggle.addEventListener('change', function() {
+            applyTheme(themeToggle.checked);
+            setSettingsFeedback(themeToggle.checked ? 'Tema oscuro activado.' : 'Tema claro activado.', false);
+        });
+
+        locationToggle.checked = localStorage.getItem('atlas-location-enabled') === 'true';
+        locationState.textContent = locationToggle.checked ? 'Activada' : 'Desactivada';
+
+        locationToggle.addEventListener('change', function() {
+            const requestId = ++locationRequestId;
+            if (!locationToggle.checked) {
+                localStorage.setItem('atlas-location-enabled', 'false');
+                locationState.textContent = 'Desactivada';
+                setSettingsFeedback('La aplicación dejará de solicitar tu ubicación. Para revocar el permiso del navegador, cámbialo en los permisos del sitio.', false);
+                return;
+            }
+
+            if (!navigator.geolocation) {
+                locationToggle.checked = false;
+                locationState.textContent = 'No disponible';
+                localStorage.setItem('atlas-location-enabled', 'false');
+                setSettingsFeedback('Este navegador no ofrece acceso a la ubicación.', true);
+                return;
+            }
+
+            locationState.textContent = 'Solicitando permiso...';
+            setSettingsFeedback('Confirma el permiso de ubicación en el aviso del navegador.', false);
+            navigator.geolocation.getCurrentPosition(function() {
+                if (requestId !== locationRequestId) {
+                    return;
+                }
+                localStorage.setItem('atlas-location-enabled', 'true');
+                locationState.textContent = 'Activada';
+                setSettingsFeedback('Permiso concedido. La aplicación no almacena tus coordenadas.', false);
+            }, function(error) {
+                if (requestId !== locationRequestId) {
+                    return;
+                }
+                locationToggle.checked = false;
+                localStorage.setItem('atlas-location-enabled', 'false');
+                locationState.textContent = error.code === 1 ? 'Denegada' : 'No disponible';
+                const message = error.code === 1
+                    ? 'No se concedió el permiso. Puedes cambiarlo en los permisos del navegador.'
+                    : 'No se pudo obtener la ubicación. Revisa el dispositivo e inténtalo de nuevo.';
+                setSettingsFeedback(message, true);
+            }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+        });
+
+        const notificationsSupported = 'Notification' in window;
+        notificationsToggle.checked = localStorage.getItem('atlas-notifications-enabled') === 'true'
+            && notificationsSupported
+            && Notification.permission === 'granted';
+        notificationsState.textContent = notificationsToggle.checked ? 'Activadas' : 'Desactivadas';
+
+        notificationsToggle.addEventListener('change', async function() {
+            const requestId = ++notificationRequestId;
+            if (!notificationsToggle.checked) {
+                localStorage.setItem('atlas-notifications-enabled', 'false');
+                notificationsState.textContent = 'Desactivadas';
+                setSettingsFeedback('Notificaciones desactivadas.', false);
+                return;
+            }
+
+            if (!notificationsSupported) {
+                notificationsToggle.checked = false;
+                notificationsState.textContent = 'No disponibles';
+                setSettingsFeedback('Este navegador no admite notificaciones.', true);
+                return;
+            }
+
+            try {
+                const permission = await Notification.requestPermission();
+                if (requestId !== notificationRequestId) {
+                    return;
+                }
+                const enabled = permission === 'granted';
+                notificationsToggle.checked = enabled;
+                notificationsState.textContent = enabled ? 'Activadas' : 'Desactivadas';
+                localStorage.setItem('atlas-notifications-enabled', String(enabled));
+                setSettingsFeedback(
+                    enabled ? 'Recibirás un aviso cuando registres tu asistencia.' : 'No se concedió el permiso de notificaciones.',
+                    !enabled
+                );
+            } catch (error) {
+                if (requestId !== notificationRequestId) {
+                    return;
+                }
+                notificationsToggle.checked = false;
+                notificationsState.textContent = 'No disponibles';
+                localStorage.setItem('atlas-notifications-enabled', 'false');
+                setSettingsFeedback('No se pudo solicitar el permiso: ' + error.message, true);
+            }
+        });
+
+        function showAttendanceNotification(title, message) {
+            if (localStorage.getItem('atlas-notifications-enabled') === 'true'
+                && notificationsSupported
+                && Notification.permission === 'granted') {
+                try {
+                    new Notification(title, { body: message, icon: 'atlas-logo.png' });
+                } catch (error) {
+                    console.error('No se pudo mostrar la notificación de asistencia.', error);
+                }
+            }
+        }
+
         function setQrStatus(message, state) {
             qrStatus.textContent = message;
             qrStatus.className = 'qr-status' + (state ? ' ' + state : '');
@@ -869,6 +1348,7 @@
             qrButton.disabled = true;
             qrButton.classList.add('is-marked');
             setQrStatus('¡Entrada registrada correctamente a las ' + time + '!', 'success');
+            showAttendanceNotification('Asistencia registrada', 'Tu entrada se marcó a las ' + time + '.');
 
             try {
                 await stopQrScanner();
