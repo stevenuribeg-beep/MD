@@ -445,6 +445,34 @@
 
         document.getElementById('login-form').addEventListener('submit', function(event) {
             event.preventDefault();
+
+            const identifier = document.getElementById('student-id').value.trim();
+            if (!identifier) {
+                document.getElementById('student-id').focus();
+                return;
+            }
+
+            const profilesKey = 'atlas-saved-profiles-v1';
+            const profiles = JSON.parse(localStorage.getItem(profilesKey) || '[]');
+            const savedProfiles = Array.isArray(profiles) ? profiles.filter(function(savedProfile) {
+                return savedProfile && typeof savedProfile.id === 'string' && typeof savedProfile.name === 'string';
+            }) : [];
+            const existingIndex = savedProfiles.findIndex(function(savedProfile) {
+                return savedProfile.id.toLowerCase() === identifier.toLowerCase();
+            });
+            let profile;
+
+            if (existingIndex >= 0) {
+                profile = savedProfiles.splice(existingIndex, 1)[0];
+            } else {
+                profile = { id: identifier, name: 'Cuenta ' + identifier };
+            }
+
+            savedProfiles.push(profile);
+            localStorage.setItem(profilesKey, JSON.stringify(savedProfiles));
+            localStorage.setItem('atlas-active-profile-v1', profile.id);
             window.location.href = 'media2.html';
         });
     </script>
+</body>
+</html>
