@@ -385,7 +385,7 @@
 
         .settings-card { padding: 2px 16px; }
         .settings-row { display: flex; align-items: center; gap: 12px; min-height: 76px; border-bottom: 1px solid #F3F4F6; }
-        .settings-row:last-of-type { border-bottom: 0; }
+        #notifications-settings-row { border-bottom: 0; }
         .settings-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 10px; color: var(--primary-blue); background: #EAF2FF; }
         .settings-copy { min-width: 0; flex: 1; }
         .settings-copy strong { display: block; color: var(--text-dark); font-size: 12px; }
@@ -1257,7 +1257,9 @@
         notificationsToggle.checked = localStorage.getItem('atlas-notifications-enabled') === 'true'
             && notificationsSupported
             && Notification.permission === 'granted';
-        notificationsState.textContent = notificationsToggle.checked ? 'Activadas' : 'Desactivadas';
+        notificationsState.textContent = notificationsToggle.checked
+            ? 'Activadas'
+            : notificationsSupported && Notification.permission === 'denied' ? 'Bloqueadas' : 'Desactivadas';
 
         notificationsToggle.addEventListener('change', async function() {
             const requestId = ++notificationRequestId;
@@ -1282,7 +1284,7 @@
                 }
                 const enabled = permission === 'granted';
                 notificationsToggle.checked = enabled;
-                notificationsState.textContent = enabled ? 'Activadas' : 'Desactivadas';
+                notificationsState.textContent = enabled ? 'Activadas' : permission === 'denied' ? 'Bloqueadas' : 'Desactivadas';
                 localStorage.setItem('atlas-notifications-enabled', String(enabled));
                 setSettingsFeedback(
                     enabled ? 'Recibirás un aviso cuando registres tu asistencia.' : 'No se concedió el permiso de notificaciones.',
@@ -1295,7 +1297,8 @@
                 notificationsToggle.checked = false;
                 notificationsState.textContent = 'No disponibles';
                 localStorage.setItem('atlas-notifications-enabled', 'false');
-                setSettingsFeedback('No se pudo solicitar el permiso: ' + error.message, true);
+                const detail = error && error.message ? error.message : 'El navegador no proporcionó más detalles.';
+                setSettingsFeedback('No se pudo solicitar el permiso: ' + detail, true);
             }
         });
 
